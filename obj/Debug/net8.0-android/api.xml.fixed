@@ -1,0 +1,1184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<api api-source="JavaTypeSystem">
+  <package name="com.atilika.kuromoji" jni-name="com/atilika/kuromoji">
+    <class abstract="true" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="TokenBase" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/TokenBase;">
+      <constructor deprecated="not deprecated" final="false" name="TokenBase" jni-signature="(ILjava/lang/String;Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;ILcom/atilika/kuromoji/dict/Dictionary;)V" bridge="false" static="false" type="com.atilika.kuromoji.TokenBase" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+        <parameter name="surface" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="type" type="com.atilika.kuromoji.viterbi.ViterbiNode.Type" jni-type="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" />
+        <parameter name="position" type="int" jni-type="I" />
+        <parameter name="dictionary" type="com.atilika.kuromoji.dict.Dictionary" jni-type="Lcom/atilika/kuromoji/dict/Dictionary;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getAllFeatures" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getAllFeaturesArray" jni-signature="()[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[]" jni-return="[Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getFeature" jni-signature="(I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="feature" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPosition" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getSurface" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="isKnown" jni-signature="()Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="isUser" jni-signature="()Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public" />
+    </class>
+    <class abstract="true" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="TokenizerBase" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/TokenizerBase;">
+      <constructor deprecated="not deprecated" final="false" name="TokenizerBase" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.TokenizerBase" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="configure" jni-signature="(Lcom/atilika/kuromoji/TokenizerBase$Builder;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="builder" type="com.atilika.kuromoji.TokenizerBase.Builder" jni-type="Lcom/atilika/kuromoji/TokenizerBase$Builder;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="createTokenList" jni-signature="(Ljava/lang/String;)Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;T&gt;" jni-return="Ljava/util/List&lt;TT;&gt;;" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <typeParameters>
+          <typeParameter name="T" classBound="com.atilika.kuromoji.TokenBase" jni-classBound="Lcom/atilika/kuromoji/TokenBase;">
+            <genericConstraints>
+              <genericConstraint type="com.atilika.kuromoji.TokenBase" />
+            </genericConstraints>
+          </typeParameter>
+        </typeParameters>
+        <parameter name="text" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="debugLattice" jni-signature="(Ljava/io/OutputStream;Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="outputStream" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <parameter name="text" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="debugTokenize" jni-signature="(Ljava/io/OutputStream;Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="outputStream" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <parameter name="text" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="tokenize" jni-signature="(Ljava/lang/String;)Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;? extends com.atilika.kuromoji.TokenBase&gt;" jni-return="Ljava/util/List&lt;+Lcom/atilika/kuromoji/TokenBase;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="text" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <field deprecated="not deprecated" final="false" name="dictionaryMap" jni-signature="Ljava/util/EnumMap;" static="false" transient="false" type="java.util.EnumMap" type-generic-aware="java.util.EnumMap&lt;com.atilika.kuromoji.viterbi.ViterbiNode.Type, com.atilika.kuromoji.dict.Dictionary&gt;" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="tokenFactory" jni-signature="Lcom/atilika/kuromoji/viterbi/TokenFactory;" static="false" transient="false" type="com.atilika.kuromoji.viterbi.TokenFactory" type-generic-aware="com.atilika.kuromoji.viterbi.TokenFactory" visibility="protected" volatile="false" />
+    </class>
+    <class abstract="true" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="TokenizerBase.Builder" static="true" visibility="public" jni-signature="Lcom/atilika/kuromoji/TokenizerBase$Builder;">
+      <constructor deprecated="not deprecated" final="false" name="TokenizerBase.Builder" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.TokenizerBase.Builder" synthetic="false" visibility="public" />
+      <method abstract="true" deprecated="not deprecated" final="false" name="build" jni-signature="()Lcom/atilika/kuromoji/TokenizerBase;" bridge="false" native="false" return="T" jni-return="TT;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <typeParameters>
+          <typeParameter name="T" classBound="com.atilika.kuromoji.TokenizerBase" jni-classBound="Lcom/atilika/kuromoji/TokenizerBase;">
+            <genericConstraints>
+              <genericConstraint type="com.atilika.kuromoji.TokenizerBase" />
+            </genericConstraints>
+          </typeParameter>
+        </typeParameters>
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="loadDictionaries" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="protected" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="userDictionary" jni-signature="(Ljava/io/InputStream;)Lcom/atilika/kuromoji/TokenizerBase$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.TokenizerBase.Builder" jni-return="Lcom/atilika/kuromoji/TokenizerBase$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="userDictionary" jni-signature="(Ljava/lang/String;)Lcom/atilika/kuromoji/TokenizerBase$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.TokenizerBase.Builder" jni-return="Lcom/atilika/kuromoji/TokenizerBase$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="filename" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <field deprecated="not deprecated" final="false" name="characterDefinitions" jni-signature="Lcom/atilika/kuromoji/dict/CharacterDefinitions;" static="false" transient="false" type="com.atilika.kuromoji.dict.CharacterDefinitions" type-generic-aware="com.atilika.kuromoji.dict.CharacterDefinitions" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="connectionCosts" jni-signature="Lcom/atilika/kuromoji/dict/ConnectionCosts;" static="false" transient="false" type="com.atilika.kuromoji.dict.ConnectionCosts" type-generic-aware="com.atilika.kuromoji.dict.ConnectionCosts" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="doubleArrayTrie" jni-signature="Lcom/atilika/kuromoji/trie/DoubleArrayTrie;" static="false" transient="false" type="com.atilika.kuromoji.trie.DoubleArrayTrie" type-generic-aware="com.atilika.kuromoji.trie.DoubleArrayTrie" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="insertedDictionary" jni-signature="Lcom/atilika/kuromoji/dict/InsertedDictionary;" static="false" transient="false" type="com.atilika.kuromoji.dict.InsertedDictionary" type-generic-aware="com.atilika.kuromoji.dict.InsertedDictionary" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="mode" jni-signature="Lcom/atilika/kuromoji/TokenizerBase$Mode;" static="false" transient="false" type="com.atilika.kuromoji.TokenizerBase.Mode" type-generic-aware="com.atilika.kuromoji.TokenizerBase.Mode" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="partOfSpeechFeature" jni-signature="I" static="false" transient="false" type="int" type-generic-aware="int" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="penalties" jni-signature="Ljava/util/List;" static="false" transient="false" type="java.util.List" type-generic-aware="java.util.List&lt;java.lang.Integer&gt;" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="readingFeature" jni-signature="I" static="false" transient="false" type="int" type-generic-aware="int" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="resolver" jni-signature="Lcom/atilika/kuromoji/util/ResourceResolver;" static="false" transient="false" type="com.atilika.kuromoji.util.ResourceResolver" type-generic-aware="com.atilika.kuromoji.util.ResourceResolver" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="split" jni-signature="Z" static="false" transient="false" type="boolean" type-generic-aware="boolean" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="tokenFactory" jni-signature="Lcom/atilika/kuromoji/viterbi/TokenFactory;" static="false" transient="false" type="com.atilika.kuromoji.viterbi.TokenFactory" type-generic-aware="com.atilika.kuromoji.viterbi.TokenFactory" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="tokenInfoDictionary" jni-signature="Lcom/atilika/kuromoji/dict/TokenInfoDictionary;" static="false" transient="false" type="com.atilika.kuromoji.dict.TokenInfoDictionary" type-generic-aware="com.atilika.kuromoji.dict.TokenInfoDictionary" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="totalFeatures" jni-signature="I" static="false" transient="false" type="int" type-generic-aware="int" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="unknownDictionary" jni-signature="Lcom/atilika/kuromoji/dict/UnknownDictionary;" static="false" transient="false" type="com.atilika.kuromoji.dict.UnknownDictionary" type-generic-aware="com.atilika.kuromoji.dict.UnknownDictionary" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="userDictionary" jni-signature="Lcom/atilika/kuromoji/dict/UserDictionary;" static="false" transient="false" type="com.atilika.kuromoji.dict.UserDictionary" type-generic-aware="com.atilika.kuromoji.dict.UserDictionary" visibility="protected" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Enum" extends-generic-aware="java.lang.Enum&lt;com.atilika.kuromoji.TokenizerBase.Mode&gt;" jni-extends="Ljava/lang/Enum;" final="true" name="TokenizerBase.Mode" static="true" visibility="public" jni-signature="Lcom/atilika/kuromoji/TokenizerBase$Mode;">
+      <method abstract="false" deprecated="not deprecated" final="false" name="valueOf" jni-signature="(Ljava/lang/String;)Lcom/atilika/kuromoji/TokenizerBase$Mode;" bridge="false" native="false" return="com.atilika.kuromoji.TokenizerBase.Mode" jni-return="Lcom/atilika/kuromoji/TokenizerBase$Mode;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="name" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="values" jni-signature="()[Lcom/atilika/kuromoji/TokenizerBase$Mode;" bridge="false" native="false" return="com.atilika.kuromoji.TokenizerBase.Mode[]" jni-return="[Lcom/atilika/kuromoji/TokenizerBase$Mode;" static="true" synchronized="false" synthetic="false" visibility="public" />
+      <field deprecated="not deprecated" final="true" name="EXTENDED" jni-signature="Lcom/atilika/kuromoji/TokenizerBase$Mode;" static="true" transient="false" type="com.atilika.kuromoji.TokenizerBase.Mode" type-generic-aware="com.atilika.kuromoji.TokenizerBase.Mode" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="NORMAL" jni-signature="Lcom/atilika/kuromoji/TokenizerBase$Mode;" static="true" transient="false" type="com.atilika.kuromoji.TokenizerBase.Mode" type-generic-aware="com.atilika.kuromoji.TokenizerBase.Mode" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="SEARCH" jni-signature="Lcom/atilika/kuromoji/TokenizerBase$Mode;" static="true" transient="false" type="com.atilika.kuromoji.TokenizerBase.Mode" type-generic-aware="com.atilika.kuromoji.TokenizerBase.Mode" visibility="public" volatile="false" />
+    </class>
+  </package>
+  <package name="com.atilika.kuromoji.buffer" jni-name="com/atilika/kuromoji/buffer">
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="BufferEntry" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/buffer/BufferEntry;">
+      <constructor deprecated="not deprecated" final="false" name="BufferEntry" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.buffer.BufferEntry" synthetic="false" visibility="public" />
+      <field deprecated="not deprecated" final="false" name="featureInfos" jni-signature="[I" static="false" transient="false" type="int[]" type-generic-aware="int[]" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="features" jni-signature="Ljava/util/List;" static="false" transient="false" type="java.util.List" type-generic-aware="java.util.List&lt;java.lang.Integer&gt;" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="posInfo" jni-signature="Ljava/util/List;" static="false" transient="false" type="java.util.List" type-generic-aware="java.util.List&lt;java.lang.Byte&gt;" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="posInfos" jni-signature="[B" static="false" transient="false" type="byte[]" type-generic-aware="byte[]" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="tokenInfo" jni-signature="Ljava/util/List;" static="false" transient="false" type="java.util.List" type-generic-aware="java.util.List&lt;java.lang.Short&gt;" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="tokenInfos" jni-signature="[S" static="false" transient="false" type="short[]" type-generic-aware="short[]" visibility="public" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="FeatureInfoMap" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/buffer/FeatureInfoMap;">
+      <constructor deprecated="not deprecated" final="false" name="FeatureInfoMap" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.buffer.FeatureInfoMap" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getEntryCount" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="invert" jni-signature="()Ljava/util/TreeMap;" bridge="false" native="false" return="java.util.TreeMap&lt;java.lang.Integer, java.lang.String&gt;" jni-return="Ljava/util/TreeMap&lt;Ljava/lang/Integer;Ljava/lang/String;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="mapFeatures" jni-signature="(Ljava/util/List;)Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;java.lang.Integer&gt;" jni-return="Ljava/util/List&lt;Ljava/lang/Integer;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="allPosFeatures" type="java.util.List&lt;java.lang.String&gt;" jni-type="Ljava/util/List&lt;Ljava/lang/String;&gt;;" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="StringValueMapBuffer" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/buffer/StringValueMapBuffer;">
+      <constructor deprecated="not deprecated" final="false" name="StringValueMapBuffer" jni-signature="(Ljava/io/InputStream;)V" bridge="false" static="false" type="com.atilika.kuromoji.buffer.StringValueMapBuffer" synthetic="false" visibility="public">
+        <parameter name="is" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </constructor>
+      <constructor deprecated="not deprecated" final="false" name="StringValueMapBuffer" jni-signature="(Ljava/util/TreeMap;)V" bridge="false" static="false" type="com.atilika.kuromoji.buffer.StringValueMapBuffer" synthetic="false" visibility="public">
+        <parameter name="features" type="java.util.TreeMap&lt;java.lang.Integer, java.lang.String&gt;" jni-type="Ljava/util/TreeMap&lt;Ljava/lang/Integer;Ljava/lang/String;&gt;;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="get" jni-signature="(I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="i" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="putMap" jni-signature="(Ljava/util/TreeMap;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.util.TreeMap&lt;java.lang.Integer, java.lang.String&gt;" jni-type="Ljava/util/TreeMap&lt;Ljava/lang/Integer;Ljava/lang/String;&gt;;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="write" jni-signature="(Ljava/io/OutputStream;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="os" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="TokenInfoBuffer" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/buffer/TokenInfoBuffer;">
+      <constructor deprecated="not deprecated" final="false" name="TokenInfoBuffer" jni-signature="(Ljava/io/InputStream;)V" bridge="false" static="false" type="com.atilika.kuromoji.buffer.TokenInfoBuffer" synthetic="false" visibility="public">
+        <parameter name="is" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="isPartOfSpeechFeature" jni-signature="(I)Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="i" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookupEntry" jni-signature="(I)Lcom/atilika/kuromoji/buffer/BufferEntry;" bridge="false" native="false" return="com.atilika.kuromoji.buffer.BufferEntry" jni-return="Lcom/atilika/kuromoji/buffer/BufferEntry;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="offset" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookupFeature" jni-signature="(II)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="offset" type="int" jni-type="I" />
+        <parameter name="i" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookupPartOfSpeechFeature" jni-signature="(II)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="offset" type="int" jni-type="I" />
+        <parameter name="i" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookupTokenInfo" jni-signature="(II)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="offset" type="int" jni-type="I" />
+        <parameter name="i" type="int" jni-type="I" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="WordIdMap" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/buffer/WordIdMap;">
+      <constructor deprecated="not deprecated" final="false" name="WordIdMap" jni-signature="(Ljava/io/InputStream;)V" bridge="false" static="false" type="com.atilika.kuromoji.buffer.WordIdMap" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookUp" jni-signature="(I)[I" bridge="false" native="false" return="int[]" jni-return="[I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="sourceId" type="int" jni-type="I" />
+      </method>
+    </class>
+  </package>
+  <package name="com.atilika.kuromoji.compile" jni-name="com/atilika/kuromoji/compile">
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="CharacterDefinitionsCompiler" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/CharacterDefinitionsCompiler;">
+      <implements name="com.atilika.kuromoji.compile.Compiler" name-generic-aware="com.atilika.kuromoji.compile.Compiler" jni-type="Lcom/atilika/kuromoji/compile/Compiler;" />
+      <constructor deprecated="not deprecated" final="false" name="CharacterDefinitionsCompiler" jni-signature="(Ljava/io/OutputStream;)V" bridge="false" static="false" type="com.atilika.kuromoji.compile.CharacterDefinitionsCompiler" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="compile" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getCategoryDefinitions" jni-signature="()Ljava/util/Map;" bridge="false" native="false" return="java.util.Map&lt;java.lang.String, int[]&gt;" jni-return="Ljava/util/Map&lt;Ljava/lang/String;[I&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getCodepointCategories" jni-signature="()Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;java.util.Set&lt;java.lang.String&gt;&gt;" jni-return="Ljava/util/List&lt;Ljava/util/Set&lt;Ljava/lang/String;&gt;;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="makeCharacterCategoryMap" jni-signature="()Ljava/util/Map;" bridge="false" native="false" return="java.util.Map&lt;java.lang.String, java.lang.Integer&gt;" jni-return="Ljava/util/Map&lt;Ljava/lang/String;Ljava/lang/Integer;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="readCharacterDefinition" jni-signature="(Ljava/io/InputStream;Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="stream" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <parameter name="encoding" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </class>
+    <interface abstract="true" deprecated="not deprecated" final="false" name="Compiler" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/Compiler;">
+      <method abstract="true" deprecated="not deprecated" final="false" name="compile" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </interface>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="ConnectionCostsCompiler" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/ConnectionCostsCompiler;">
+      <implements name="com.atilika.kuromoji.compile.Compiler" name-generic-aware="com.atilika.kuromoji.compile.Compiler" jni-type="Lcom/atilika/kuromoji/compile/Compiler;" />
+      <constructor deprecated="not deprecated" final="false" name="ConnectionCostsCompiler" jni-signature="(Ljava/io/OutputStream;)V" bridge="false" static="false" type="com.atilika.kuromoji.compile.ConnectionCostsCompiler" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="compile" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getCardinality" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getCosts" jni-signature="()Ljava/nio/ShortBuffer;" bridge="false" native="false" return="java.nio.ShortBuffer" jni-return="Ljava/nio/ShortBuffer;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="putCost" jni-signature="(SSS)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="forwardId" type="short" jni-type="S" />
+        <parameter name="backwardId" type="short" jni-type="S" />
+        <parameter name="cost" type="short" jni-type="S" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="readCosts" jni-signature="(Ljava/io/InputStream;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </class>
+    <class abstract="true" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="DictionaryCompilerBase" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/DictionaryCompilerBase;">
+      <constructor deprecated="not deprecated" final="false" name="DictionaryCompilerBase" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.compile.DictionaryCompilerBase" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="build" jni-signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="inputDirname" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="outputDirname" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="encoding" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="compactTries" type="boolean" jni-type="Z" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="build" jni-signature="([Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="args" type="java.lang.String[]" jni-type="[Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="buildUnknownWordDictionary" jni-signature="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="inputDirname" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="outputDirname" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="encoding" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="true" deprecated="not deprecated" final="false" name="getTokenInfoDictionaryCompiler" jni-signature="(Ljava/lang/String;)Lcom/atilika/kuromoji/compile/TokenInfoDictionaryCompilerBase;" bridge="false" native="false" return="com.atilika.kuromoji.compile.TokenInfoDictionaryCompilerBase" jni-return="Lcom/atilika/kuromoji/compile/TokenInfoDictionaryCompilerBase;" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="p0" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="DoubleArrayTrieCompiler" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/DoubleArrayTrieCompiler;">
+      <constructor deprecated="not deprecated" final="false" name="DoubleArrayTrieCompiler" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.compile.DoubleArrayTrieCompiler" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="build" jni-signature="(Ljava/util/List;Z)Lcom/atilika/kuromoji/trie/DoubleArrayTrie;" bridge="false" native="false" return="com.atilika.kuromoji.trie.DoubleArrayTrie" jni-return="Lcom/atilika/kuromoji/trie/DoubleArrayTrie;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="surfaces" type="java.util.List&lt;java.lang.String&gt;" jni-type="Ljava/util/List&lt;Ljava/lang/String;&gt;;" />
+        <parameter name="compact" type="boolean" jni-type="Z" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="ProgressLog" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/ProgressLog;">
+      <constructor deprecated="not deprecated" final="false" name="ProgressLog" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.compile.ProgressLog" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="begin" jni-signature="(Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="message" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="end" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="println" jni-signature="(Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="message" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="TokenInfoBufferCompiler" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/TokenInfoBufferCompiler;">
+      <implements name="com.atilika.kuromoji.compile.Compiler" name-generic-aware="com.atilika.kuromoji.compile.Compiler" jni-type="Lcom/atilika/kuromoji/compile/Compiler;" />
+      <constructor deprecated="not deprecated" final="false" name="TokenInfoBufferCompiler" jni-signature="(Ljava/io/OutputStream;Ljava/util/List;)V" bridge="false" static="false" type="com.atilika.kuromoji.compile.TokenInfoBufferCompiler" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <parameter name="entries" type="java.util.List&lt;com.atilika.kuromoji.buffer.BufferEntry&gt;" jni-type="Ljava/util/List&lt;Lcom/atilika/kuromoji/buffer/BufferEntry;&gt;;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="compile" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="putEntries" jni-signature="(Ljava/util/List;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="entries" type="java.util.List&lt;com.atilika.kuromoji.buffer.BufferEntry&gt;" jni-type="Ljava/util/List&lt;Lcom/atilika/kuromoji/buffer/BufferEntry;&gt;;" />
+      </method>
+    </class>
+    <class abstract="true" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="TokenInfoDictionaryCompilerBase" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/TokenInfoDictionaryCompilerBase;">
+      <typeParameters>
+        <typeParameter name="T" classBound="com.atilika.kuromoji.dict.DictionaryEntryBase" jni-classBound="Lcom/atilika/kuromoji/dict/DictionaryEntryBase;">
+          <genericConstraints>
+            <genericConstraint type="com.atilika.kuromoji.dict.DictionaryEntryBase" />
+          </genericConstraints>
+        </typeParameter>
+      </typeParameters>
+      <implements name="com.atilika.kuromoji.compile.Compiler" name-generic-aware="com.atilika.kuromoji.compile.Compiler" jni-type="Lcom/atilika/kuromoji/compile/Compiler;" />
+      <constructor deprecated="not deprecated" final="false" name="TokenInfoDictionaryCompilerBase" jni-signature="(Ljava/lang/String;)V" bridge="false" static="false" type="com.atilika.kuromoji.compile.TokenInfoDictionaryCompilerBase" synthetic="false" visibility="public">
+        <parameter name="encoding" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="addMapping" jni-signature="(II)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="sourceId" type="int" jni-type="I" />
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="analyzeTokenInfo" jni-signature="(Ljava/io/InputStream;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="combinedSequentialFileInputStream" jni-signature="(Ljava/io/File;)Ljava/io/InputStream;" bridge="false" native="false" return="java.io.InputStream" jni-return="Ljava/io/InputStream;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="dir" type="java.io.File" jni-type="Ljava/io/File;" />
+        <exception name="FileNotFoundException" type="java.io.FileNotFoundException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="compile" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="true" deprecated="not deprecated" final="false" name="generateGenericDictionaryEntry" jni-signature="(Lcom/atilika/kuromoji/dict/DictionaryEntryBase;)Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;" bridge="false" native="false" return="com.atilika.kuromoji.dict.GenericDictionaryEntry" jni-return="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="p0" type="T" jni-type="TT;" />
+      </method>
+      <method abstract="false" deprecated="deprecated" final="false" name="getBufferEntries" jni-signature="()Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;com.atilika.kuromoji.buffer.BufferEntry&gt;" jni-return="Ljava/util/List&lt;Lcom/atilika/kuromoji/buffer/BufferEntry;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getCsvFiles" jni-signature="(Ljava/io/File;)Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;java.io.File&gt;" jni-return="Ljava/util/List&lt;Ljava/io/File;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="dir" type="java.io.File" jni-type="Ljava/io/File;" />
+      </method>
+      <method abstract="false" deprecated="deprecated" final="false" name="getDictionaryEntries" jni-signature="()Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;com.atilika.kuromoji.dict.GenericDictionaryEntry&gt;" jni-return="Ljava/util/List&lt;Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getSurfaces" jni-signature="()Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;java.lang.String&gt;" jni-return="Ljava/util/List&lt;Ljava/lang/String;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="deprecated" final="false" name="getWordIdMap" jni-signature="()Lcom/atilika/kuromoji/buffer/WordIdMap;" bridge="false" native="false" return="com.atilika.kuromoji.buffer.WordIdMap" jni-return="Lcom/atilika/kuromoji/buffer/WordIdMap;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="true" deprecated="not deprecated" final="false" name="parse" jni-signature="(Ljava/lang/String;)Lcom/atilika/kuromoji/dict/DictionaryEntryBase;" bridge="false" native="false" return="T" jni-return="TT;" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="p0" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="readTokenInfo" jni-signature="(Ljava/io/InputStream;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="deprecated" final="false" name="setDictionaryEntries" jni-signature="(Ljava/util/List;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="dictionaryEntries" type="java.util.List&lt;com.atilika.kuromoji.dict.GenericDictionaryEntry&gt;" jni-type="Ljava/util/List&lt;Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;&gt;;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="write" jni-signature="(Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="directoryName" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="writeDictionary" jni-signature="(Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="filename" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="writeMap" jni-signature="(Ljava/lang/String;Lcom/atilika/kuromoji/buffer/FeatureInfoMap;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="filename" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="map" type="com.atilika.kuromoji.buffer.FeatureInfoMap" jni-type="Lcom/atilika/kuromoji/buffer/FeatureInfoMap;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="writeWordIds" jni-signature="(Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="filename" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <field deprecated="not deprecated" final="false" name="bufferEntries" jni-signature="Ljava/util/List;" static="false" transient="false" type="java.util.List" type-generic-aware="java.util.List&lt;com.atilika.kuromoji.buffer.BufferEntry&gt;" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="dictionaryEntries" jni-signature="Ljava/util/List;" static="false" transient="false" type="java.util.List" type-generic-aware="java.util.List&lt;com.atilika.kuromoji.dict.GenericDictionaryEntry&gt;" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="otherInfo" jni-signature="Lcom/atilika/kuromoji/buffer/FeatureInfoMap;" static="false" transient="false" type="com.atilika.kuromoji.buffer.FeatureInfoMap" type-generic-aware="com.atilika.kuromoji.buffer.FeatureInfoMap" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="posInfo" jni-signature="Lcom/atilika/kuromoji/buffer/FeatureInfoMap;" static="false" transient="false" type="com.atilika.kuromoji.buffer.FeatureInfoMap" type-generic-aware="com.atilika.kuromoji.buffer.FeatureInfoMap" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="wordIdsCompiler" jni-signature="Lcom/atilika/kuromoji/compile/WordIdMapCompiler;" static="false" transient="false" type="com.atilika.kuromoji.compile.WordIdMapCompiler" type-generic-aware="com.atilika.kuromoji.compile.WordIdMapCompiler" visibility="protected" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="TokenInfoDictionaryCompilerBase.1" static="false" visibility="" jni-signature="Lcom/atilika/kuromoji/compile/TokenInfoDictionaryCompilerBase$1;">
+      <implements name="java.io.FilenameFilter" name-generic-aware="java.io.FilenameFilter" jni-type="Ljava/io/FilenameFilter;" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="accept" jni-signature="(Ljava/io/File;Ljava/lang/String;)Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="dir" type="java.io.File" jni-type="Ljava/io/File;" />
+        <parameter name="name" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="UnknownDictionaryCompiler" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/UnknownDictionaryCompiler;">
+      <implements name="com.atilika.kuromoji.compile.Compiler" name-generic-aware="com.atilika.kuromoji.compile.Compiler" jni-type="Lcom/atilika/kuromoji/compile/Compiler;" />
+      <constructor deprecated="not deprecated" final="false" name="UnknownDictionaryCompiler" jni-signature="(Ljava/util/Map;Ljava/io/OutputStream;)V" bridge="false" static="false" type="com.atilika.kuromoji.compile.UnknownDictionaryCompiler" synthetic="false" visibility="public">
+        <parameter name="categoryMap" type="java.util.Map&lt;java.lang.String, java.lang.Integer&gt;" jni-type="Ljava/util/Map&lt;Ljava/lang/String;Ljava/lang/Integer;&gt;;" />
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="compile" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getDictionaryEntries" jni-signature="()Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;com.atilika.kuromoji.dict.GenericDictionaryEntry&gt;" jni-return="Ljava/util/List&lt;Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getEntryIndices" jni-signature="(Ljava/lang/String;)[I" bridge="false" native="false" return="int[]" jni-return="[I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="surface" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="makeCategoryReferences" jni-signature="()[[I" bridge="false" native="false" return="int[][]" jni-return="[[I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="makeCosts" jni-signature="()[[I" bridge="false" native="false" return="int[][]" jni-return="[[I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="makeFeatures" jni-signature="()[[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[][]" jni-return="[[Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="printFeatures" jni-signature="([[Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="features" type="java.lang.String[][]" jni-type="[[Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="readUnknownDefinition" jni-signature="(Ljava/io/InputStream;Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <parameter name="encoding" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <field deprecated="not deprecated" final="false" name="categoryMap" jni-signature="Ljava/util/Map;" static="false" transient="false" type="java.util.Map" type-generic-aware="java.util.Map&lt;java.lang.String, java.lang.Integer&gt;" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="dictionaryEntries" jni-signature="Ljava/util/List;" static="false" transient="false" type="java.util.List" type-generic-aware="java.util.List&lt;com.atilika.kuromoji.dict.GenericDictionaryEntry&gt;" visibility="protected" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="WordIdMapCompiler" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/WordIdMapCompiler;">
+      <implements name="com.atilika.kuromoji.compile.Compiler" name-generic-aware="com.atilika.kuromoji.compile.Compiler" jni-type="Lcom/atilika/kuromoji/compile/Compiler;" />
+      <constructor deprecated="not deprecated" final="false" name="WordIdMapCompiler" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.compile.WordIdMapCompiler" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="addMapping" jni-signature="(II)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="sourceId" type="int" jni-type="I" />
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="compile" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="write" jni-signature="(Ljava/io/OutputStream;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="WordIdMapCompiler.GrowableIntArray" static="true" visibility="public" jni-signature="Lcom/atilika/kuromoji/compile/WordIdMapCompiler$GrowableIntArray;">
+      <constructor deprecated="not deprecated" final="false" name="WordIdMapCompiler.GrowableIntArray" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.compile.WordIdMapCompiler.GrowableIntArray" synthetic="false" visibility="public" />
+      <constructor deprecated="not deprecated" final="false" name="WordIdMapCompiler.GrowableIntArray" jni-signature="(I)V" bridge="false" static="false" type="com.atilika.kuromoji.compile.WordIdMapCompiler.GrowableIntArray" synthetic="false" visibility="public">
+        <parameter name="size" type="int" jni-type="I" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getArray" jni-signature="()[I" bridge="false" native="false" return="int[]" jni-return="[I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="set" jni-signature="(II)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="index" type="int" jni-type="I" />
+        <parameter name="value" type="int" jni-type="I" />
+      </method>
+    </class>
+  </package>
+  <package name="com.atilika.kuromoji.dict" jni-name="com/atilika/kuromoji/dict">
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="true" name="CharacterDefinitions" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/CharacterDefinitions;">
+      <constructor deprecated="not deprecated" final="false" name="CharacterDefinitions" jni-signature="([[I[[I[Ljava/lang/String;)V" bridge="false" static="false" type="com.atilika.kuromoji.dict.CharacterDefinitions" synthetic="false" visibility="public">
+        <parameter name="categoryDefinitions" type="int[][]" jni-type="[[I" />
+        <parameter name="codepointMappings" type="int[][]" jni-type="[[I" />
+        <parameter name="categorySymbols" type="java.lang.String[]" jni-type="[Ljava/lang/String;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookupCategories" jni-signature="(C)[I" bridge="false" native="false" return="int[]" jni-return="[I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="c" type="char" jni-type="C" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookupDefinition" jni-signature="(I)[I" bridge="false" native="false" return="int[]" jni-return="[I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="category" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="newInstance" jni-signature="(Lcom/atilika/kuromoji/util/ResourceResolver;)Lcom/atilika/kuromoji/dict/CharacterDefinitions;" bridge="false" native="false" return="com.atilika.kuromoji.dict.CharacterDefinitions" jni-return="Lcom/atilika/kuromoji/dict/CharacterDefinitions;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="resolver" type="com.atilika.kuromoji.util.ResourceResolver" jni-type="Lcom/atilika/kuromoji/util/ResourceResolver;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="setCategories" jni-signature="(C[Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="c" type="char" jni-type="C" />
+        <parameter name="categoryNames" type="java.lang.String[]" jni-type="[Ljava/lang/String;" />
+      </method>
+      <field deprecated="not deprecated" final="true" name="CHARACTER_DEFINITIONS_FILENAME" jni-signature="Ljava/lang/String;" static="true" transient="false" type="java.lang.String" type-generic-aware="java.lang.String" value="&quot;characterDefinitions.bin&quot;" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="GROUP" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="1" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="INVOKE" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="0" visibility="public" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="ConnectionCosts" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/ConnectionCosts;">
+      <constructor deprecated="not deprecated" final="false" name="ConnectionCosts" jni-signature="(ILjava/nio/ShortBuffer;)V" bridge="false" static="false" type="com.atilika.kuromoji.dict.ConnectionCosts" synthetic="false" visibility="public">
+        <parameter name="size" type="int" jni-type="I" />
+        <parameter name="costs" type="java.nio.ShortBuffer" jni-type="Ljava/nio/ShortBuffer;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="get" jni-signature="(II)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="forwardId" type="int" jni-type="I" />
+        <parameter name="backwardId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="newInstance" jni-signature="(Lcom/atilika/kuromoji/util/ResourceResolver;)Lcom/atilika/kuromoji/dict/ConnectionCosts;" bridge="false" native="false" return="com.atilika.kuromoji.dict.ConnectionCosts" jni-return="Lcom/atilika/kuromoji/dict/ConnectionCosts;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="resolver" type="com.atilika.kuromoji.util.ResourceResolver" jni-type="Lcom/atilika/kuromoji/util/ResourceResolver;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <field deprecated="not deprecated" final="true" name="CONNECTION_COSTS_FILENAME" jni-signature="Ljava/lang/String;" static="true" transient="false" type="java.lang.String" type-generic-aware="java.lang.String" value="&quot;connectionCosts.bin&quot;" visibility="public" volatile="false" />
+    </class>
+    <interface abstract="true" deprecated="not deprecated" final="false" name="Dictionary" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/Dictionary;">
+      <method abstract="true" deprecated="not deprecated" final="false" name="getAllFeatures" jni-signature="(I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="int" jni-type="I" />
+      </method>
+      <method abstract="true" deprecated="not deprecated" final="false" name="getAllFeaturesArray" jni-signature="(I)[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[]" jni-return="[Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="int" jni-type="I" />
+      </method>
+      <method abstract="true" deprecated="not deprecated" final="false" name="getFeature" jni-signature="(I[I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="int" jni-type="I" />
+        <parameter name="p1" type="int..." jni-type="[I" />
+      </method>
+      <method abstract="true" deprecated="not deprecated" final="false" name="getLeftId" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="int" jni-type="I" />
+      </method>
+      <method abstract="true" deprecated="not deprecated" final="false" name="getRightId" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="int" jni-type="I" />
+      </method>
+      <method abstract="true" deprecated="not deprecated" final="false" name="getWordCost" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="int" jni-type="I" />
+      </method>
+    </interface>
+    <class abstract="true" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="DictionaryEntryBase" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/DictionaryEntryBase;">
+      <constructor deprecated="not deprecated" final="false" name="DictionaryEntryBase" jni-signature="(Ljava/lang/String;SSS)V" bridge="false" static="false" type="com.atilika.kuromoji.dict.DictionaryEntryBase" synthetic="false" visibility="public">
+        <parameter name="surface" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="leftId" type="short" jni-type="S" />
+        <parameter name="rightId" type="short" jni-type="S" />
+        <parameter name="wordCost" type="short" jni-type="S" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getLeftId" jni-signature="()S" bridge="false" native="false" return="short" jni-return="S" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getRightId" jni-signature="()S" bridge="false" native="false" return="short" jni-return="S" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getSurface" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getWordCost" jni-signature="()S" bridge="false" native="false" return="short" jni-return="S" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <field deprecated="not deprecated" final="true" name="leftId" jni-signature="S" static="false" transient="false" type="short" type-generic-aware="short" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="rightId" jni-signature="S" static="false" transient="false" type="short" type-generic-aware="short" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="surface" jni-signature="Ljava/lang/String;" static="false" transient="false" type="java.lang.String" type-generic-aware="java.lang.String" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="wordCost" jni-signature="S" static="false" transient="false" type="short" type-generic-aware="short" visibility="protected" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="DictionaryField" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/DictionaryField;">
+      <constructor deprecated="not deprecated" final="false" name="DictionaryField" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.dict.DictionaryField" synthetic="false" visibility="public" />
+      <field deprecated="not deprecated" final="true" name="LEFT_ID" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="1" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="RIGHT_ID" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="2" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="SURFACE" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="0" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="WORD_COST" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="3" visibility="public" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="com.atilika.kuromoji.dict.DictionaryEntryBase" extends-generic-aware="com.atilika.kuromoji.dict.DictionaryEntryBase" jni-extends="Lcom/atilika/kuromoji/dict/DictionaryEntryBase;" final="false" name="GenericDictionaryEntry" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;">
+      <implements name="java.io.Serializable" name-generic-aware="java.io.Serializable" jni-type="Ljava/io/Serializable;" />
+      <constructor deprecated="not deprecated" final="false" name="GenericDictionaryEntry" jni-signature="(Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;)V" bridge="false" static="false" type="com.atilika.kuromoji.dict.GenericDictionaryEntry" synthetic="false" visibility="public">
+        <parameter name="builder" type="com.atilika.kuromoji.dict.GenericDictionaryEntry.Builder" jni-type="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getFeatures" jni-signature="()Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;java.lang.String&gt;" jni-return="Ljava/util/List&lt;Ljava/lang/String;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPosFeatures" jni-signature="()Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;java.lang.String&gt;" jni-return="Ljava/util/List&lt;Ljava/lang/String;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="GenericDictionaryEntry.Builder" static="true" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;">
+      <constructor deprecated="not deprecated" final="false" name="GenericDictionaryEntry.Builder" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.dict.GenericDictionaryEntry.Builder" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="build" jni-signature="()Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;" bridge="false" native="false" return="com.atilika.kuromoji.dict.GenericDictionaryEntry" jni-return="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="features" jni-signature="(Ljava/util/List;)Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.dict.GenericDictionaryEntry.Builder" jni-return="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="features" type="java.util.List&lt;java.lang.String&gt;" jni-type="Ljava/util/List&lt;Ljava/lang/String;&gt;;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="leftId" jni-signature="(S)Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.dict.GenericDictionaryEntry.Builder" jni-return="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="leftId" type="short" jni-type="S" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="pos" jni-signature="(Ljava/util/List;)Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.dict.GenericDictionaryEntry.Builder" jni-return="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="pos" type="java.util.List&lt;java.lang.String&gt;" jni-type="Ljava/util/List&lt;Ljava/lang/String;&gt;;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="rightId" jni-signature="(S)Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.dict.GenericDictionaryEntry.Builder" jni-return="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="rightId" type="short" jni-type="S" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="surface" jni-signature="(Ljava/lang/String;)Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.dict.GenericDictionaryEntry.Builder" jni-return="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="surface" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="wordCost" jni-signature="(S)Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.dict.GenericDictionaryEntry.Builder" jni-return="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordCost" type="short" jni-type="S" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="InsertedDictionary" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/InsertedDictionary;">
+      <implements name="com.atilika.kuromoji.dict.Dictionary" name-generic-aware="com.atilika.kuromoji.dict.Dictionary" jni-type="Lcom/atilika/kuromoji/dict/Dictionary;" />
+      <constructor deprecated="not deprecated" final="false" name="InsertedDictionary" jni-signature="(I)V" bridge="false" static="false" type="com.atilika.kuromoji.dict.InsertedDictionary" synthetic="false" visibility="public">
+        <parameter name="features" type="int" jni-type="I" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getAllFeatures" jni-signature="(I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getAllFeaturesArray" jni-signature="(I)[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[]" jni-return="[Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getFeature" jni-signature="(I[I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+        <parameter name="fields" type="int..." jni-type="[I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getLeftId" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getRightId" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getWordCost" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="TokenInfoDictionary" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/TokenInfoDictionary;">
+      <implements name="com.atilika.kuromoji.dict.Dictionary" name-generic-aware="com.atilika.kuromoji.dict.Dictionary" jni-type="Lcom/atilika/kuromoji/dict/Dictionary;" />
+      <constructor deprecated="not deprecated" final="false" name="TokenInfoDictionary" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.dict.TokenInfoDictionary" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getAllFeatures" jni-signature="(I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getAllFeaturesArray" jni-signature="(I)[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[]" jni-return="[Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getFeature" jni-signature="(I[I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+        <parameter name="fields" type="int..." jni-type="[I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getLeftId" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getRightId" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getWordCost" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookupWordIds" jni-signature="(I)[I" bridge="false" native="false" return="int[]" jni-return="[I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="sourceId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="newInstance" jni-signature="(Lcom/atilika/kuromoji/util/ResourceResolver;)Lcom/atilika/kuromoji/dict/TokenInfoDictionary;" bridge="false" native="false" return="com.atilika.kuromoji.dict.TokenInfoDictionary" jni-return="Lcom/atilika/kuromoji/dict/TokenInfoDictionary;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="resolver" type="com.atilika.kuromoji.util.ResourceResolver" jni-type="Lcom/atilika/kuromoji/util/ResourceResolver;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <field deprecated="not deprecated" final="true" name="FEATURE_MAP_FILENAME" jni-signature="Ljava/lang/String;" static="true" transient="false" type="java.lang.String" type-generic-aware="java.lang.String" value="&quot;tokenInfoFeaturesMap.bin&quot;" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="posValues" jni-signature="Lcom/atilika/kuromoji/buffer/StringValueMapBuffer;" static="false" transient="false" type="com.atilika.kuromoji.buffer.StringValueMapBuffer" type-generic-aware="com.atilika.kuromoji.buffer.StringValueMapBuffer" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="POS_MAP_FILENAME" jni-signature="Ljava/lang/String;" static="true" transient="false" type="java.lang.String" type-generic-aware="java.lang.String" value="&quot;tokenInfoPartOfSpeechMap.bin&quot;" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="stringValues" jni-signature="Lcom/atilika/kuromoji/buffer/StringValueMapBuffer;" static="false" transient="false" type="com.atilika.kuromoji.buffer.StringValueMapBuffer" type-generic-aware="com.atilika.kuromoji.buffer.StringValueMapBuffer" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="TARGETMAP_FILENAME" jni-signature="Ljava/lang/String;" static="true" transient="false" type="java.lang.String" type-generic-aware="java.lang.String" value="&quot;tokenInfoTargetMap.bin&quot;" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="tokenInfoBuffer" jni-signature="Lcom/atilika/kuromoji/buffer/TokenInfoBuffer;" static="false" transient="false" type="com.atilika.kuromoji.buffer.TokenInfoBuffer" type-generic-aware="com.atilika.kuromoji.buffer.TokenInfoBuffer" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="TOKEN_INFO_DICTIONARY_FILENAME" jni-signature="Ljava/lang/String;" static="true" transient="false" type="java.lang.String" type-generic-aware="java.lang.String" value="&quot;tokenInfoDictionary.bin&quot;" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="wordIdMap" jni-signature="Lcom/atilika/kuromoji/buffer/WordIdMap;" static="false" transient="false" type="com.atilika.kuromoji.buffer.WordIdMap" type-generic-aware="com.atilika.kuromoji.buffer.WordIdMap" visibility="protected" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="UnknownDictionary" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/UnknownDictionary;">
+      <implements name="com.atilika.kuromoji.dict.Dictionary" name-generic-aware="com.atilika.kuromoji.dict.Dictionary" jni-type="Lcom/atilika/kuromoji/dict/Dictionary;" />
+      <constructor deprecated="not deprecated" final="false" name="UnknownDictionary" jni-signature="(Lcom/atilika/kuromoji/dict/CharacterDefinitions;[[I[[I[[Ljava/lang/String;)V" bridge="false" static="false" type="com.atilika.kuromoji.dict.UnknownDictionary" synthetic="false" visibility="public">
+        <parameter name="characterDefinition" type="com.atilika.kuromoji.dict.CharacterDefinitions" jni-type="Lcom/atilika/kuromoji/dict/CharacterDefinitions;" />
+        <parameter name="entries" type="int[][]" jni-type="[[I" />
+        <parameter name="costs" type="int[][]" jni-type="[[I" />
+        <parameter name="features" type="java.lang.String[][]" jni-type="[[Ljava/lang/String;" />
+      </constructor>
+      <constructor deprecated="not deprecated" final="false" name="UnknownDictionary" jni-signature="(Lcom/atilika/kuromoji/dict/CharacterDefinitions;[[I[[I[[Ljava/lang/String;I)V" bridge="false" static="false" type="com.atilika.kuromoji.dict.UnknownDictionary" synthetic="false" visibility="public">
+        <parameter name="characterDefinition" type="com.atilika.kuromoji.dict.CharacterDefinitions" jni-type="Lcom/atilika/kuromoji/dict/CharacterDefinitions;" />
+        <parameter name="entries" type="int[][]" jni-type="[[I" />
+        <parameter name="costs" type="int[][]" jni-type="[[I" />
+        <parameter name="features" type="java.lang.String[][]" jni-type="[[Ljava/lang/String;" />
+        <parameter name="totalFeatures" type="int" jni-type="I" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getAllFeatures" jni-signature="(I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getAllFeaturesArray" jni-signature="(I)[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[]" jni-return="[Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getCharacterDefinition" jni-signature="()Lcom/atilika/kuromoji/dict/CharacterDefinitions;" bridge="false" native="false" return="com.atilika.kuromoji.dict.CharacterDefinitions" jni-return="Lcom/atilika/kuromoji/dict/CharacterDefinitions;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getFeature" jni-signature="(I[I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+        <parameter name="fields" type="int..." jni-type="[I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getLeftId" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getRightId" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getWordCost" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookupWordIds" jni-signature="(I)[I" bridge="false" native="false" return="int[]" jni-return="[I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="categoryId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="newInstance" jni-signature="(Lcom/atilika/kuromoji/util/ResourceResolver;Lcom/atilika/kuromoji/dict/CharacterDefinitions;I)Lcom/atilika/kuromoji/dict/UnknownDictionary;" bridge="false" native="false" return="com.atilika.kuromoji.dict.UnknownDictionary" jni-return="Lcom/atilika/kuromoji/dict/UnknownDictionary;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="resolver" type="com.atilika.kuromoji.util.ResourceResolver" jni-type="Lcom/atilika/kuromoji/util/ResourceResolver;" />
+        <parameter name="characterDefinitions" type="com.atilika.kuromoji.dict.CharacterDefinitions" jni-type="Lcom/atilika/kuromoji/dict/CharacterDefinitions;" />
+        <parameter name="totalFeatures" type="int" jni-type="I" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <field deprecated="not deprecated" final="true" name="UNKNOWN_DICTIONARY_FILENAME" jni-signature="Ljava/lang/String;" static="true" transient="false" type="java.lang.String" type-generic-aware="java.lang.String" value="&quot;unknownDictionary.bin&quot;" visibility="public" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="UserDictionary" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/UserDictionary;">
+      <implements name="com.atilika.kuromoji.dict.Dictionary" name-generic-aware="com.atilika.kuromoji.dict.Dictionary" jni-type="Lcom/atilika/kuromoji/dict/Dictionary;" />
+      <constructor deprecated="not deprecated" final="false" name="UserDictionary" jni-signature="(Ljava/io/InputStream;III)V" bridge="false" static="false" type="com.atilika.kuromoji.dict.UserDictionary" synthetic="false" visibility="public">
+        <parameter name="inputStream" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <parameter name="totalFeatures" type="int" jni-type="I" />
+        <parameter name="readingFeature" type="int" jni-type="I" />
+        <parameter name="partOfSpeechFeature" type="int" jni-type="I" />
+        <exception name="IOException" type="java.io.IOException" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="addEntry" jni-signature="(Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="entry" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="findUserDictionaryMatches" jni-signature="(Ljava/lang/String;)Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;com.atilika.kuromoji.dict.UserDictionary.UserDictionaryMatch&gt;" jni-return="Ljava/util/List&lt;Lcom/atilika/kuromoji/dict/UserDictionary$UserDictionaryMatch;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="text" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getAllFeatures" jni-signature="(I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getAllFeaturesArray" jni-signature="(I)[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[]" jni-return="[Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getFeature" jni-signature="(I[I)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+        <parameter name="fields" type="int..." jni-type="[I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getLeftId" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getRightId" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getWordCost" jni-signature="(I)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="read" jni-signature="(Ljava/io/InputStream;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="UserDictionary.UserDictionaryMatch" static="true" visibility="public" jni-signature="Lcom/atilika/kuromoji/dict/UserDictionary$UserDictionaryMatch;">
+      <constructor deprecated="not deprecated" final="false" name="UserDictionary.UserDictionaryMatch" jni-signature="(III)V" bridge="false" static="false" type="com.atilika.kuromoji.dict.UserDictionary.UserDictionaryMatch" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+        <parameter name="matchStartIndex" type="int" jni-type="I" />
+        <parameter name="matchLength" type="int" jni-type="I" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getMatchLength" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getMatchStartIndex" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getWordId" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+    </class>
+  </package>
+  <package name="com.atilika.kuromoji.io" jni-name="com/atilika/kuromoji/io">
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="ByteBufferIO" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/io/ByteBufferIO;">
+      <constructor deprecated="not deprecated" final="false" name="ByteBufferIO" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.io.ByteBufferIO" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="read" jni-signature="(Ljava/io/InputStream;)Ljava/nio/ByteBuffer;" bridge="false" native="false" return="java.nio.ByteBuffer" jni-return="Ljava/nio/ByteBuffer;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="write" jni-signature="(Ljava/io/OutputStream;Ljava/nio/ByteBuffer;)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <parameter name="buffer" type="java.nio.ByteBuffer" jni-type="Ljava/nio/ByteBuffer;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="IntegerArrayIO" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/io/IntegerArrayIO;">
+      <constructor deprecated="not deprecated" final="false" name="IntegerArrayIO" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.io.IntegerArrayIO" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="readArray" jni-signature="(Ljava/io/InputStream;)[I" bridge="false" native="false" return="int[]" jni-return="[I" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="readArray2D" jni-signature="(Ljava/io/InputStream;)[[I" bridge="false" native="false" return="int[][]" jni-return="[[I" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="readSparseArray2D" jni-signature="(Ljava/io/InputStream;)[[I" bridge="false" native="false" return="int[][]" jni-return="[[I" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="writeArray" jni-signature="(Ljava/io/OutputStream;[I)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <parameter name="array" type="int[]" jni-type="[I" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="writeArray2D" jni-signature="(Ljava/io/OutputStream;[[I)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <parameter name="array" type="int[][]" jni-type="[[I" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="writeSparseArray2D" jni-signature="(Ljava/io/OutputStream;[[I)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <parameter name="array" type="int[][]" jni-type="[[I" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="StringArrayIO" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/io/StringArrayIO;">
+      <constructor deprecated="not deprecated" final="false" name="StringArrayIO" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.io.StringArrayIO" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="readArray" jni-signature="(Ljava/io/InputStream;)[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[]" jni-return="[Ljava/lang/String;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="readArray2D" jni-signature="(Ljava/io/InputStream;)[[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[][]" jni-return="[[Ljava/lang/String;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="readSparseArray2D" jni-signature="(Ljava/io/InputStream;)[[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[][]" jni-return="[[Ljava/lang/String;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="writeArray" jni-signature="(Ljava/io/OutputStream;[Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <parameter name="array" type="java.lang.String[]" jni-type="[Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="writeArray2D" jni-signature="(Ljava/io/OutputStream;[[Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <parameter name="array" type="java.lang.String[][]" jni-type="[[Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="writeSparseArray2D" jni-signature="(Ljava/io/OutputStream;[[Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <parameter name="array" type="java.lang.String[][]" jni-type="[[Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </class>
+  </package>
+  <package name="com.atilika.kuromoji.ipadic" jni-name="com/atilika/kuromoji/ipadic">
+    <class abstract="false" deprecated="not deprecated" extends="com.atilika.kuromoji.TokenBase" extends-generic-aware="com.atilika.kuromoji.TokenBase" jni-extends="Lcom/atilika/kuromoji/TokenBase;" final="false" name="Token" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/ipadic/Token;">
+      <constructor deprecated="not deprecated" final="false" name="Token" jni-signature="(ILjava/lang/String;Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;ILcom/atilika/kuromoji/dict/Dictionary;)V" bridge="false" static="false" type="com.atilika.kuromoji.ipadic.Token" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+        <parameter name="surface" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="type" type="com.atilika.kuromoji.viterbi.ViterbiNode.Type" jni-type="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" />
+        <parameter name="position" type="int" jni-type="I" />
+        <parameter name="dictionary" type="com.atilika.kuromoji.dict.Dictionary" jni-type="Lcom/atilika/kuromoji/dict/Dictionary;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getBaseForm" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getConjugationForm" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getConjugationType" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPartOfSpeechLevel1" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPartOfSpeechLevel2" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPartOfSpeechLevel3" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPartOfSpeechLevel4" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPronunciation" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getReading" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="com.atilika.kuromoji.TokenizerBase" extends-generic-aware="com.atilika.kuromoji.TokenizerBase" jni-extends="Lcom/atilika/kuromoji/TokenizerBase;" final="false" name="Tokenizer" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/ipadic/Tokenizer;">
+      <constructor deprecated="not deprecated" final="false" name="Tokenizer" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.ipadic.Tokenizer" synthetic="false" visibility="public" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="Tokenizer.1" static="true" visibility="" jni-signature="Lcom/atilika/kuromoji/ipadic/Tokenizer$1;" />
+    <class abstract="false" deprecated="not deprecated" extends="com.atilika.kuromoji.TokenizerBase.Builder" extends-generic-aware="com.atilika.kuromoji.TokenizerBase.Builder" jni-extends="Lcom/atilika/kuromoji/TokenizerBase$Builder;" final="false" name="Tokenizer.Builder" static="true" visibility="public" jni-signature="Lcom/atilika/kuromoji/ipadic/Tokenizer$Builder;">
+      <constructor deprecated="not deprecated" final="false" name="Tokenizer.Builder" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.ipadic.Tokenizer.Builder" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="build" jni-signature="()Lcom/atilika/kuromoji/ipadic/Tokenizer;" bridge="false" native="false" return="com.atilika.kuromoji.ipadic.Tokenizer" jni-return="Lcom/atilika/kuromoji/ipadic/Tokenizer;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="isSplitOnNakaguro" jni-signature="(Z)Lcom/atilika/kuromoji/ipadic/Tokenizer$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.ipadic.Tokenizer.Builder" jni-return="Lcom/atilika/kuromoji/ipadic/Tokenizer$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="split" type="boolean" jni-type="Z" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="kanjiPenalty" jni-signature="(II)Lcom/atilika/kuromoji/ipadic/Tokenizer$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.ipadic.Tokenizer.Builder" jni-return="Lcom/atilika/kuromoji/ipadic/Tokenizer$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="lengthThreshold" type="int" jni-type="I" />
+        <parameter name="penalty" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="mode" jni-signature="(Lcom/atilika/kuromoji/TokenizerBase$Mode;)Lcom/atilika/kuromoji/ipadic/Tokenizer$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.ipadic.Tokenizer.Builder" jni-return="Lcom/atilika/kuromoji/ipadic/Tokenizer$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="mode" type="com.atilika.kuromoji.TokenizerBase.Mode" jni-type="Lcom/atilika/kuromoji/TokenizerBase$Mode;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="otherPenalty" jni-signature="(II)Lcom/atilika/kuromoji/ipadic/Tokenizer$Builder;" bridge="false" native="false" return="com.atilika.kuromoji.ipadic.Tokenizer.Builder" jni-return="Lcom/atilika/kuromoji/ipadic/Tokenizer$Builder;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="lengthThreshold" type="int" jni-type="I" />
+        <parameter name="penalty" type="int" jni-type="I" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="Tokenizer.Builder.1" static="false" visibility="" jni-signature="Lcom/atilika/kuromoji/ipadic/Tokenizer$Builder$1;">
+      <implements name="com.atilika.kuromoji.viterbi.TokenFactory" name-generic-aware="com.atilika.kuromoji.viterbi.TokenFactory&lt;com.atilika.kuromoji.ipadic.Token&gt;" jni-type="Lcom/atilika/kuromoji/viterbi/TokenFactory&lt;Lcom/atilika/kuromoji/ipadic/Token;&gt;;" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="createToken" jni-signature="(ILjava/lang/String;Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;ILcom/atilika/kuromoji/dict/Dictionary;)Lcom/atilika/kuromoji/ipadic/Token;" bridge="false" native="false" return="com.atilika.kuromoji.ipadic.Token" jni-return="Lcom/atilika/kuromoji/ipadic/Token;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+        <parameter name="surface" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="type" type="com.atilika.kuromoji.viterbi.ViterbiNode.Type" jni-type="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" />
+        <parameter name="position" type="int" jni-type="I" />
+        <parameter name="dictionary" type="com.atilika.kuromoji.dict.Dictionary" jni-type="Lcom/atilika/kuromoji/dict/Dictionary;" />
+      </method>
+    </class>
+  </package>
+  <package name="com.atilika.kuromoji.ipadic.compile" jni-name="com/atilika/kuromoji/ipadic/compile">
+    <class abstract="false" deprecated="not deprecated" extends="com.atilika.kuromoji.compile.DictionaryCompilerBase" extends-generic-aware="com.atilika.kuromoji.compile.DictionaryCompilerBase" jni-extends="Lcom/atilika/kuromoji/compile/DictionaryCompilerBase;" final="false" name="DictionaryCompiler" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/ipadic/compile/DictionaryCompiler;">
+      <constructor deprecated="not deprecated" final="false" name="DictionaryCompiler" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.ipadic.compile.DictionaryCompiler" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getTokenInfoDictionaryCompiler" jni-signature="(Ljava/lang/String;)Lcom/atilika/kuromoji/compile/TokenInfoDictionaryCompilerBase;" bridge="false" native="false" return="com.atilika.kuromoji.compile.TokenInfoDictionaryCompilerBase" jni-return="Lcom/atilika/kuromoji/compile/TokenInfoDictionaryCompilerBase;" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="encoding" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="main" jni-signature="([Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="args" type="java.lang.String[]" jni-type="[Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="com.atilika.kuromoji.dict.DictionaryEntryBase" extends-generic-aware="com.atilika.kuromoji.dict.DictionaryEntryBase" jni-extends="Lcom/atilika/kuromoji/dict/DictionaryEntryBase;" final="false" name="DictionaryEntry" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/ipadic/compile/DictionaryEntry;">
+      <constructor deprecated="not deprecated" final="false" name="DictionaryEntry" jni-signature="([Ljava/lang/String;)V" bridge="false" static="false" type="com.atilika.kuromoji.ipadic.compile.DictionaryEntry" synthetic="false" visibility="public">
+        <parameter name="fields" type="java.lang.String[]" jni-type="[Ljava/lang/String;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getBaseForm" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getConjugatedForm" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getConjugationType" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPartOfSpeechLevel1" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPartOfSpeechLevel2" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPartOfSpeechLevel3" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPartOfSpeechLevel4" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPronunciation" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getReading" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <field deprecated="not deprecated" final="true" name="BASE_FORM" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="10" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="CONJUGATION_FORM" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="9" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="CONJUGATION_TYPE" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="8" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="PART_OF_SPEECH_FEATURE" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="0" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="PART_OF_SPEECH_LEVEL_1" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="4" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="PART_OF_SPEECH_LEVEL_2" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="5" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="PART_OF_SPEECH_LEVEL_3" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="6" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="PART_OF_SPEECH_LEVEL_4" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="7" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="PRONUNCIATION" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="12" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="READING" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="11" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="READING_FEATURE" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="7" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="TOTAL_FEATURES" jni-signature="I" static="true" transient="false" type="int" type-generic-aware="int" value="9" visibility="public" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="com.atilika.kuromoji.compile.TokenInfoDictionaryCompilerBase" extends-generic-aware="com.atilika.kuromoji.compile.TokenInfoDictionaryCompilerBase&lt;com.atilika.kuromoji.ipadic.compile.DictionaryEntry&gt;" jni-extends="Lcom/atilika/kuromoji/compile/TokenInfoDictionaryCompilerBase;" final="false" name="TokenInfoDictionaryCompiler" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/ipadic/compile/TokenInfoDictionaryCompiler;">
+      <constructor deprecated="not deprecated" final="false" name="TokenInfoDictionaryCompiler" jni-signature="(Ljava/lang/String;)V" bridge="false" static="false" type="com.atilika.kuromoji.ipadic.compile.TokenInfoDictionaryCompiler" synthetic="false" visibility="public">
+        <parameter name="encoding" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="extractOtherFeatures" jni-signature="(Lcom/atilika/kuromoji/ipadic/compile/DictionaryEntry;)Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;java.lang.String&gt;" jni-return="Ljava/util/List&lt;Ljava/lang/String;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="entry" type="com.atilika.kuromoji.ipadic.compile.DictionaryEntry" jni-type="Lcom/atilika/kuromoji/ipadic/compile/DictionaryEntry;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="extractPosFeatures" jni-signature="(Lcom/atilika/kuromoji/ipadic/compile/DictionaryEntry;)Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;java.lang.String&gt;" jni-return="Ljava/util/List&lt;Ljava/lang/String;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="entry" type="com.atilika.kuromoji.ipadic.compile.DictionaryEntry" jni-type="Lcom/atilika/kuromoji/ipadic/compile/DictionaryEntry;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="generateGenericDictionaryEntry" jni-signature="(Lcom/atilika/kuromoji/ipadic/compile/DictionaryEntry;)Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;" bridge="false" native="false" return="com.atilika.kuromoji.dict.GenericDictionaryEntry" jni-return="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="entry" type="com.atilika.kuromoji.ipadic.compile.DictionaryEntry" jni-type="Lcom/atilika/kuromoji/ipadic/compile/DictionaryEntry;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="parse" jni-signature="(Ljava/lang/String;)Lcom/atilika/kuromoji/ipadic/compile/DictionaryEntry;" bridge="false" native="false" return="com.atilika.kuromoji.ipadic.compile.DictionaryEntry" jni-return="Lcom/atilika/kuromoji/ipadic/compile/DictionaryEntry;" static="false" synchronized="false" synthetic="false" visibility="protected">
+        <parameter name="line" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+    </class>
+  </package>
+  <package name="com.atilika.kuromoji.trie" jni-name="com/atilika/kuromoji/trie">
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="DoubleArrayTrie" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/trie/DoubleArrayTrie;">
+      <constructor deprecated="not deprecated" final="false" name="DoubleArrayTrie" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.trie.DoubleArrayTrie" synthetic="false" visibility="public" />
+      <constructor deprecated="not deprecated" final="false" name="DoubleArrayTrie" jni-signature="(Z)V" bridge="false" static="false" type="com.atilika.kuromoji.trie.DoubleArrayTrie" synthetic="false" visibility="public">
+        <parameter name="compactTries" type="boolean" jni-type="Z" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="build" jni-signature="(Lcom/atilika/kuromoji/trie/Trie;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="trie" type="com.atilika.kuromoji.trie.Trie" jni-type="Lcom/atilika/kuromoji/trie/Trie;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getBaseBuffer" jni-signature="()Ljava/nio/IntBuffer;" bridge="false" native="false" return="java.nio.IntBuffer" jni-return="Ljava/nio/IntBuffer;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getCheckBuffer" jni-signature="()Ljava/nio/IntBuffer;" bridge="false" native="false" return="java.nio.IntBuffer" jni-return="Ljava/nio/IntBuffer;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getTailBuffer" jni-signature="()Ljava/nio/CharBuffer;" bridge="false" native="false" return="java.nio.CharBuffer" jni-return="Ljava/nio/CharBuffer;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookup" jni-signature="(Ljava/lang/String;)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="key" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="lookup" jni-signature="(Ljava/lang/String;II)I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="key" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="index" type="int" jni-type="I" />
+        <parameter name="j" type="int" jni-type="I" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="newInstance" jni-signature="(Lcom/atilika/kuromoji/util/ResourceResolver;)Lcom/atilika/kuromoji/trie/DoubleArrayTrie;" bridge="false" native="false" return="com.atilika.kuromoji.trie.DoubleArrayTrie" jni-return="Lcom/atilika/kuromoji/trie/DoubleArrayTrie;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="resolver" type="com.atilika.kuromoji.util.ResourceResolver" jni-type="Lcom/atilika/kuromoji/util/ResourceResolver;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="read" jni-signature="(Ljava/io/InputStream;)Lcom/atilika/kuromoji/trie/DoubleArrayTrie;" bridge="false" native="false" return="com.atilika.kuromoji.trie.DoubleArrayTrie" jni-return="Lcom/atilika/kuromoji/trie/DoubleArrayTrie;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="input" type="java.io.InputStream" jni-type="Ljava/io/InputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="write" jni-signature="(Ljava/io/OutputStream;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="output" type="java.io.OutputStream" jni-type="Ljava/io/OutputStream;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+      <field deprecated="not deprecated" final="true" name="DOUBLE_ARRAY_TRIE_FILENAME" jni-signature="Ljava/lang/String;" static="true" transient="false" type="java.lang.String" type-generic-aware="java.lang.String" value="&quot;doubleArrayTrie.bin&quot;" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="TERMINATING_CHARACTER" jni-signature="C" static="true" transient="false" type="char" type-generic-aware="char" value="1" visibility="public" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="PatriciaTrie" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/trie/PatriciaTrie;">
+      <typeParameters>
+        <typeParameter name="V" classBound="java.lang.Object" jni-classBound="Ljava/lang/Object;" />
+      </typeParameters>
+      <implements name="java.util.Map" name-generic-aware="java.util.Map&lt;java.lang.String, V&gt;" jni-type="Ljava/util/Map&lt;Ljava/lang/String;TV;&gt;;" />
+      <constructor deprecated="not deprecated" final="false" name="PatriciaTrie" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.trie.PatriciaTrie" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="clear" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="containsKey" jni-signature="(Ljava/lang/Object;)Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="key" type="java.lang.Object" jni-type="Ljava/lang/Object;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="containsKeyPrefix" jni-signature="(Ljava/lang/String;)Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="prefix" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="containsValue" jni-signature="(Ljava/lang/Object;)Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="value" type="java.lang.Object" jni-type="Ljava/lang/Object;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="entrySet" jni-signature="()Ljava/util/Set;" bridge="false" native="false" return="java.util.Set&lt;java.util.Map.Entry&lt;java.lang.String, V&gt;&gt;" jni-return="Ljava/util/Set&lt;Ljava/util/Map$Entry&lt;Ljava/lang/String;TV;&gt;;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="get" jni-signature="(Ljava/lang/Object;)Ljava/lang/Object;" bridge="false" native="false" return="V" jni-return="TV;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="key" type="java.lang.Object" jni-type="Ljava/lang/Object;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getKeyMapper" jni-signature="()Lcom/atilika/kuromoji/trie/PatriciaTrie$KeyMapper;" bridge="false" native="false" return="com.atilika.kuromoji.trie.PatriciaTrie.KeyMapper&lt;java.lang.String&gt;" jni-return="Lcom/atilika/kuromoji/trie/PatriciaTrie$KeyMapper&lt;Ljava/lang/String;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getRoot" jni-signature="()Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode;" bridge="false" native="false" return="com.atilika.kuromoji.trie.PatriciaTrie.PatriciaNode&lt;V&gt;" jni-return="Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode&lt;TV;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="isEmpty" jni-signature="()Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="keySet" jni-signature="()Ljava/util/Set;" bridge="false" native="false" return="java.util.Set&lt;java.lang.String&gt;" jni-return="Ljava/util/Set&lt;Ljava/lang/String;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="put" jni-signature="(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;" bridge="false" native="false" return="V" jni-return="TV;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="key" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="value" type="V" jni-type="TV;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="putAll" jni-signature="(Ljava/util/Map;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="map" type="java.util.Map&lt;? extends java.lang.String, ? extends V&gt;" jni-type="Ljava/util/Map&lt;+Ljava/lang/String;+TV;&gt;;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="remove" jni-signature="(Ljava/lang/Object;)Ljava/lang/Object;" bridge="false" native="false" return="V" jni-return="TV;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="key" type="java.lang.Object" jni-type="Ljava/lang/Object;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="size" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="values" jni-signature="()Ljava/util/Collection;" bridge="false" native="false" return="java.util.Collection&lt;V&gt;" jni-return="Ljava/util/Collection&lt;TV;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <field deprecated="not deprecated" final="false" name="entries" jni-signature="I" static="false" transient="false" type="int" type-generic-aware="int" visibility="protected" volatile="false" />
+      <field deprecated="not deprecated" final="false" name="root" jni-signature="Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode;" static="false" transient="false" type="com.atilika.kuromoji.trie.PatriciaTrie.PatriciaNode" type-generic-aware="com.atilika.kuromoji.trie.PatriciaTrie.PatriciaNode&lt;V&gt;" visibility="protected" volatile="false" />
+    </class>
+    <interface abstract="true" deprecated="not deprecated" final="false" name="PatriciaTrie.KeyMapper" static="true" visibility="public" jni-signature="Lcom/atilika/kuromoji/trie/PatriciaTrie$KeyMapper;">
+      <typeParameters>
+        <typeParameter name="K" classBound="java.lang.Object" jni-classBound="Ljava/lang/Object;" />
+      </typeParameters>
+      <method abstract="true" deprecated="not deprecated" final="false" name="isSet" jni-signature="(ILjava/lang/Object;)Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="int" jni-type="I" />
+        <parameter name="p1" type="K" jni-type="TK;" />
+      </method>
+      <method abstract="true" deprecated="not deprecated" final="false" name="toBitString" jni-signature="(Ljava/lang/Object;)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="K" jni-type="TK;" />
+      </method>
+    </interface>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="PatriciaTrie.PatriciaNode" static="true" visibility="public" jni-signature="Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode;">
+      <typeParameters>
+        <typeParameter name="V" classBound="java.lang.Object" jni-classBound="Ljava/lang/Object;" />
+      </typeParameters>
+      <constructor deprecated="not deprecated" final="false" name="PatriciaTrie.PatriciaNode" jni-signature="(Ljava/lang/String;Ljava/lang/Object;I)V" bridge="false" static="false" type="com.atilika.kuromoji.trie.PatriciaTrie.PatriciaNode" synthetic="false" visibility="public">
+        <parameter name="key" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="value" type="V" jni-type="TV;" />
+        <parameter name="bit" type="int" jni-type="I" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getBit" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getKey" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getLeft" jni-signature="()Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode;" bridge="false" native="false" return="com.atilika.kuromoji.trie.PatriciaTrie.PatriciaNode&lt;V&gt;" jni-return="Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode&lt;TV;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getRight" jni-signature="()Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode;" bridge="false" native="false" return="com.atilika.kuromoji.trie.PatriciaTrie.PatriciaNode&lt;V&gt;" jni-return="Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode&lt;TV;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getValue" jni-signature="()Ljava/lang/Object;" bridge="false" native="false" return="V" jni-return="TV;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="setLeft" jni-signature="(Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="left" type="com.atilika.kuromoji.trie.PatriciaTrie.PatriciaNode&lt;V&gt;" jni-type="Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode&lt;TV;&gt;;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="setRight" jni-signature="(Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="right" type="com.atilika.kuromoji.trie.PatriciaTrie.PatriciaNode&lt;V&gt;" jni-type="Lcom/atilika/kuromoji/trie/PatriciaTrie$PatriciaNode&lt;TV;&gt;;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="setValue" jni-signature="(Ljava/lang/Object;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="value" type="V" jni-type="TV;" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="PatriciaTrie.StringKeyMapper" static="true" visibility="public" jni-signature="Lcom/atilika/kuromoji/trie/PatriciaTrie$StringKeyMapper;">
+      <implements name="com.atilika.kuromoji.trie.PatriciaTrie.KeyMapper" name-generic-aware="com.atilika.kuromoji.trie.PatriciaTrie.KeyMapper&lt;java.lang.String&gt;" jni-type="Lcom/atilika/kuromoji/trie/PatriciaTrie$KeyMapper&lt;Ljava/lang/String;&gt;;" />
+      <constructor deprecated="not deprecated" final="false" name="PatriciaTrie.StringKeyMapper" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.trie.PatriciaTrie.StringKeyMapper" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="isSet" jni-signature="(ILjava/lang/String;)Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="bit" type="int" jni-type="I" />
+        <parameter name="key" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="toBitString" jni-signature="(Ljava/lang/String;)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="key" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="PatriciaTrieFormatter" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/trie/PatriciaTrieFormatter;">
+      <typeParameters>
+        <typeParameter name="V" classBound="java.lang.Object" jni-classBound="Ljava/lang/Object;" />
+      </typeParameters>
+      <constructor deprecated="not deprecated" final="false" name="PatriciaTrieFormatter" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.trie.PatriciaTrieFormatter" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="format" jni-signature="(Lcom/atilika/kuromoji/trie/PatriciaTrie;)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="trie" type="com.atilika.kuromoji.trie.PatriciaTrie&lt;V&gt;" jni-type="Lcom/atilika/kuromoji/trie/PatriciaTrie&lt;TV;&gt;;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="format" jni-signature="(Lcom/atilika/kuromoji/trie/PatriciaTrie;Z)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="trie" type="com.atilika.kuromoji.trie.PatriciaTrie&lt;V&gt;" jni-type="Lcom/atilika/kuromoji/trie/PatriciaTrie&lt;TV;&gt;;" />
+        <parameter name="formatBitString" type="boolean" jni-type="Z" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="format" jni-signature="(Lcom/atilika/kuromoji/trie/PatriciaTrie;Ljava/io/File;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="trie" type="com.atilika.kuromoji.trie.PatriciaTrie&lt;V&gt;" jni-type="Lcom/atilika/kuromoji/trie/PatriciaTrie&lt;TV;&gt;;" />
+        <parameter name="file" type="java.io.File" jni-type="Ljava/io/File;" />
+        <exception name="FileNotFoundException" type="java.io.FileNotFoundException" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="format" jni-signature="(Lcom/atilika/kuromoji/trie/PatriciaTrie;Ljava/io/File;Z)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="trie" type="com.atilika.kuromoji.trie.PatriciaTrie&lt;V&gt;" jni-type="Lcom/atilika/kuromoji/trie/PatriciaTrie&lt;TV;&gt;;" />
+        <parameter name="file" type="java.io.File" jni-type="Ljava/io/File;" />
+        <parameter name="formatBitString" type="boolean" jni-type="Z" />
+        <exception name="FileNotFoundException" type="java.io.FileNotFoundException" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="Trie" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/trie/Trie;">
+      <constructor deprecated="not deprecated" final="false" name="Trie" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.trie.Trie" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="add" jni-signature="(Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="value" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getRoot" jni-signature="()Lcom/atilika/kuromoji/trie/Trie$Node;" bridge="false" native="false" return="com.atilika.kuromoji.trie.Trie.Node" jni-return="Lcom/atilika/kuromoji/trie/Trie$Node;" static="false" synchronized="false" synthetic="false" visibility="public" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="Trie.Node" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/trie/Trie$Node;">
+      <constructor deprecated="not deprecated" final="false" name="Trie.Node" jni-signature="(Lcom/atilika/kuromoji/trie/Trie;)V" bridge="false" static="false" type="com.atilika.kuromoji.trie.Trie.Node" synthetic="false" visibility="public" />
+      <constructor deprecated="not deprecated" final="false" name="Trie.Node" jni-signature="(Lcom/atilika/kuromoji/trie/Trie;C)V" bridge="false" static="false" type="com.atilika.kuromoji.trie.Trie.Node" synthetic="false" visibility="public">
+        <parameter name="key" type="char" jni-type="C" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="add" jni-signature="(Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="value" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="add" jni-signature="(Ljava/lang/String;Z)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="value" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="terminate" type="boolean" jni-type="Z" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="addChild" jni-signature="(Lcom/atilika/kuromoji/trie/Trie$Node;)Lcom/atilika/kuromoji/trie/Trie$Node;" bridge="false" native="false" return="com.atilika.kuromoji.trie.Trie.Node" jni-return="Lcom/atilika/kuromoji/trie/Trie$Node;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="newNode" type="com.atilika.kuromoji.trie.Trie.Node" jni-type="Lcom/atilika/kuromoji/trie/Trie$Node;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getChildren" jni-signature="()Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;com.atilika.kuromoji.trie.Trie.Node&gt;" jni-return="Ljava/util/List&lt;Lcom/atilika/kuromoji/trie/Trie$Node;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getKey" jni-signature="()C" bridge="false" native="false" return="char" jni-return="C" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="hasSinglePath" jni-signature="()Z" bridge="false" native="false" return="boolean" jni-return="Z" static="false" synchronized="false" synthetic="false" visibility="public" />
+    </class>
+  </package>
+  <package name="com.atilika.kuromoji.util" jni-name="com/atilika/kuromoji/util">
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="DictionaryEntryLineParser" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/util/DictionaryEntryLineParser;">
+      <constructor deprecated="not deprecated" final="false" name="DictionaryEntryLineParser" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.util.DictionaryEntryLineParser" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="escape" jni-signature="(Ljava/lang/String;)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="text" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="parseLine" jni-signature="(Ljava/lang/String;)[Ljava/lang/String;" bridge="false" native="false" return="java.lang.String[]" jni-return="[Ljava/lang/String;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="line" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="unescape" jni-signature="(Ljava/lang/String;)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="text" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+    </class>
+    <interface abstract="true" deprecated="not deprecated" final="false" name="ResourceResolver" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/util/ResourceResolver;">
+      <method abstract="true" deprecated="not deprecated" final="false" name="resolve" jni-signature="(Ljava/lang/String;)Ljava/io/InputStream;" bridge="false" native="false" return="java.io.InputStream" jni-return="Ljava/io/InputStream;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </interface>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="SimpleResourceResolver" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/util/SimpleResourceResolver;">
+      <implements name="com.atilika.kuromoji.util.ResourceResolver" name-generic-aware="com.atilika.kuromoji.util.ResourceResolver" jni-type="Lcom/atilika/kuromoji/util/ResourceResolver;" />
+      <constructor deprecated="not deprecated" final="false" name="SimpleResourceResolver" jni-signature="(Ljava/lang/Class;)V" bridge="false" static="false" type="com.atilika.kuromoji.util.SimpleResourceResolver" synthetic="false" visibility="public">
+        <parameter name="clazz" type="java.lang.Class&lt;?&gt;" jni-type="Ljava/lang/Class&lt;*&gt;;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="resolve" jni-signature="(Ljava/lang/String;)Ljava/io/InputStream;" bridge="false" native="false" return="java.io.InputStream" jni-return="Ljava/io/InputStream;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="resourceName" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <exception name="IOException" type="java.io.IOException" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="StringUtils" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/util/StringUtils;">
+      <constructor deprecated="not deprecated" final="false" name="StringUtils" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.util.StringUtils" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="join" jni-signature="([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="values" type="java.lang.String[]" jni-type="[Ljava/lang/String;" />
+        <parameter name="separator" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="com.atilika.kuromoji.util.DictionaryEntryLineParser" extends-generic-aware="com.atilika.kuromoji.util.DictionaryEntryLineParser" jni-extends="Lcom/atilika/kuromoji/util/DictionaryEntryLineParser;" final="false" name="UnknownDictionaryEntryParser" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/util/UnknownDictionaryEntryParser;">
+      <constructor deprecated="not deprecated" final="false" name="UnknownDictionaryEntryParser" jni-signature="()V" bridge="false" static="false" type="com.atilika.kuromoji.util.UnknownDictionaryEntryParser" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="parse" jni-signature="(Ljava/lang/String;)Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;" bridge="false" native="false" return="com.atilika.kuromoji.dict.GenericDictionaryEntry" jni-return="Lcom/atilika/kuromoji/dict/GenericDictionaryEntry;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="entry" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+    </class>
+  </package>
+  <package name="com.atilika.kuromoji.viterbi" jni-name="com/atilika/kuromoji/viterbi">
+    <interface abstract="true" deprecated="not deprecated" final="false" name="TokenFactory" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/viterbi/TokenFactory;">
+      <typeParameters>
+        <typeParameter name="T" classBound="com.atilika.kuromoji.TokenBase" jni-classBound="Lcom/atilika/kuromoji/TokenBase;">
+          <genericConstraints>
+            <genericConstraint type="com.atilika.kuromoji.TokenBase" />
+          </genericConstraints>
+        </typeParameter>
+      </typeParameters>
+      <method abstract="true" deprecated="not deprecated" final="false" name="createToken" jni-signature="(ILjava/lang/String;Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;ILcom/atilika/kuromoji/dict/Dictionary;)Lcom/atilika/kuromoji/TokenBase;" bridge="false" native="false" return="T" jni-return="TT;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="int" jni-type="I" />
+        <parameter name="p1" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="p2" type="com.atilika.kuromoji.viterbi.ViterbiNode.Type" jni-type="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" />
+        <parameter name="p3" type="int" jni-type="I" />
+        <parameter name="p4" type="com.atilika.kuromoji.dict.Dictionary" jni-type="Lcom/atilika/kuromoji/dict/Dictionary;" />
+      </method>
+    </interface>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="ViterbiBuilder" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/viterbi/ViterbiBuilder;">
+      <constructor deprecated="not deprecated" final="false" name="ViterbiBuilder" jni-signature="(Lcom/atilika/kuromoji/trie/DoubleArrayTrie;Lcom/atilika/kuromoji/dict/TokenInfoDictionary;Lcom/atilika/kuromoji/dict/UnknownDictionary;Lcom/atilika/kuromoji/dict/UserDictionary;Lcom/atilika/kuromoji/TokenizerBase$Mode;)V" bridge="false" static="false" type="com.atilika.kuromoji.viterbi.ViterbiBuilder" synthetic="false" visibility="public">
+        <parameter name="trie" type="com.atilika.kuromoji.trie.DoubleArrayTrie" jni-type="Lcom/atilika/kuromoji/trie/DoubleArrayTrie;" />
+        <parameter name="dictionary" type="com.atilika.kuromoji.dict.TokenInfoDictionary" jni-type="Lcom/atilika/kuromoji/dict/TokenInfoDictionary;" />
+        <parameter name="unknownDictionary" type="com.atilika.kuromoji.dict.UnknownDictionary" jni-type="Lcom/atilika/kuromoji/dict/UnknownDictionary;" />
+        <parameter name="userDictionary" type="com.atilika.kuromoji.dict.UserDictionary" jni-type="Lcom/atilika/kuromoji/dict/UserDictionary;" />
+        <parameter name="mode" type="com.atilika.kuromoji.TokenizerBase.Mode" jni-type="Lcom/atilika/kuromoji/TokenizerBase$Mode;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="build" jni-signature="(Ljava/lang/String;)Lcom/atilika/kuromoji/viterbi/ViterbiLattice;" bridge="false" native="false" return="com.atilika.kuromoji.viterbi.ViterbiLattice" jni-return="Lcom/atilika/kuromoji/viterbi/ViterbiLattice;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="text" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="ViterbiFormatter" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/viterbi/ViterbiFormatter;">
+      <constructor deprecated="not deprecated" final="false" name="ViterbiFormatter" jni-signature="(Lcom/atilika/kuromoji/dict/ConnectionCosts;)V" bridge="false" static="false" type="com.atilika.kuromoji.viterbi.ViterbiFormatter" synthetic="false" visibility="public">
+        <parameter name="costs" type="com.atilika.kuromoji.dict.ConnectionCosts" jni-type="Lcom/atilika/kuromoji/dict/ConnectionCosts;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="format" jni-signature="(Lcom/atilika/kuromoji/viterbi/ViterbiLattice;)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="lattice" type="com.atilika.kuromoji.viterbi.ViterbiLattice" jni-type="Lcom/atilika/kuromoji/viterbi/ViterbiLattice;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="format" jni-signature="(Lcom/atilika/kuromoji/viterbi/ViterbiLattice;Ljava/util/List;)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="lattice" type="com.atilika.kuromoji.viterbi.ViterbiLattice" jni-type="Lcom/atilika/kuromoji/viterbi/ViterbiLattice;" />
+        <parameter name="bestPath" type="java.util.List&lt;com.atilika.kuromoji.viterbi.ViterbiNode&gt;" jni-type="Ljava/util/List&lt;Lcom/atilika/kuromoji/viterbi/ViterbiNode;&gt;;" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="ViterbiLattice" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/viterbi/ViterbiLattice;">
+      <constructor deprecated="not deprecated" final="false" name="ViterbiLattice" jni-signature="(I)V" bridge="false" static="false" type="com.atilika.kuromoji.viterbi.ViterbiLattice" synthetic="false" visibility="public">
+        <parameter name="dimension" type="int" jni-type="I" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="addBos" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="addEos" jni-signature="()V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getEndIndexArr" jni-signature="()[[Lcom/atilika/kuromoji/viterbi/ViterbiNode;" bridge="false" native="false" return="com.atilika.kuromoji.viterbi.ViterbiNode[][]" jni-return="[[Lcom/atilika/kuromoji/viterbi/ViterbiNode;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getEndSizeArr" jni-signature="()[I" bridge="false" native="false" return="int[]" jni-return="[I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getStartIndexArr" jni-signature="()[[Lcom/atilika/kuromoji/viterbi/ViterbiNode;" bridge="false" native="false" return="com.atilika.kuromoji.viterbi.ViterbiNode[][]" jni-return="[[Lcom/atilika/kuromoji/viterbi/ViterbiNode;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getStartSizeArr" jni-signature="()[I" bridge="false" native="false" return="int[]" jni-return="[I" static="false" synchronized="false" synthetic="false" visibility="public" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="ViterbiNode" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/viterbi/ViterbiNode;">
+      <constructor deprecated="not deprecated" final="false" name="ViterbiNode" jni-signature="(ILjava/lang/String;Lcom/atilika/kuromoji/dict/Dictionary;ILcom/atilika/kuromoji/viterbi/ViterbiNode$Type;)V" bridge="false" static="false" type="com.atilika.kuromoji.viterbi.ViterbiNode" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+        <parameter name="word" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="dictionary" type="com.atilika.kuromoji.dict.Dictionary" jni-type="Lcom/atilika/kuromoji/dict/Dictionary;" />
+        <parameter name="startIndex" type="int" jni-type="I" />
+        <parameter name="type" type="com.atilika.kuromoji.viterbi.ViterbiNode.Type" jni-type="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" />
+      </constructor>
+      <constructor deprecated="not deprecated" final="false" name="ViterbiNode" jni-signature="(ILjava/lang/String;IIIILcom/atilika/kuromoji/viterbi/ViterbiNode$Type;)V" bridge="false" static="false" type="com.atilika.kuromoji.viterbi.ViterbiNode" synthetic="false" visibility="public">
+        <parameter name="wordId" type="int" jni-type="I" />
+        <parameter name="surface" type="java.lang.String" jni-type="Ljava/lang/String;" />
+        <parameter name="leftId" type="int" jni-type="I" />
+        <parameter name="rightId" type="int" jni-type="I" />
+        <parameter name="wordCost" type="int" jni-type="I" />
+        <parameter name="startIndex" type="int" jni-type="I" />
+        <parameter name="type" type="com.atilika.kuromoji.viterbi.ViterbiNode.Type" jni-type="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="getLeftId" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getLeftNode" jni-signature="()Lcom/atilika/kuromoji/viterbi/ViterbiNode;" bridge="false" native="false" return="com.atilika.kuromoji.viterbi.ViterbiNode" jni-return="Lcom/atilika/kuromoji/viterbi/ViterbiNode;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getPathCost" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getRightId" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getStartIndex" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getSurface" jni-signature="()Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getType" jni-signature="()Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" bridge="false" native="false" return="com.atilika.kuromoji.viterbi.ViterbiNode.Type" jni-return="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getWordCost" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getWordId" jni-signature="()I" bridge="false" native="false" return="int" jni-return="I" static="false" synchronized="false" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="setLeftNode" jni-signature="(Lcom/atilika/kuromoji/viterbi/ViterbiNode;)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="node" type="com.atilika.kuromoji.viterbi.ViterbiNode" jni-type="Lcom/atilika/kuromoji/viterbi/ViterbiNode;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="setPathCost" jni-signature="(I)V" bridge="false" native="false" return="void" jni-return="V" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="pathCost" type="int" jni-type="I" />
+      </method>
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Enum" extends-generic-aware="java.lang.Enum&lt;com.atilika.kuromoji.viterbi.ViterbiNode.Type&gt;" jni-extends="Ljava/lang/Enum;" final="true" name="ViterbiNode.Type" static="true" visibility="public" jni-signature="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;">
+      <method abstract="false" deprecated="not deprecated" final="false" name="valueOf" jni-signature="(Ljava/lang/String;)Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" bridge="false" native="false" return="com.atilika.kuromoji.viterbi.ViterbiNode.Type" jni-return="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="name" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="values" jni-signature="()[Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" bridge="false" native="false" return="com.atilika.kuromoji.viterbi.ViterbiNode.Type[]" jni-return="[Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" static="true" synchronized="false" synthetic="false" visibility="public" />
+      <field deprecated="not deprecated" final="true" name="INSERTED" jni-signature="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" static="true" transient="false" type="com.atilika.kuromoji.viterbi.ViterbiNode.Type" type-generic-aware="com.atilika.kuromoji.viterbi.ViterbiNode.Type" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="KNOWN" jni-signature="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" static="true" transient="false" type="com.atilika.kuromoji.viterbi.ViterbiNode.Type" type-generic-aware="com.atilika.kuromoji.viterbi.ViterbiNode.Type" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="UNKNOWN" jni-signature="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" static="true" transient="false" type="com.atilika.kuromoji.viterbi.ViterbiNode.Type" type-generic-aware="com.atilika.kuromoji.viterbi.ViterbiNode.Type" visibility="public" volatile="false" />
+      <field deprecated="not deprecated" final="true" name="USER" jni-signature="Lcom/atilika/kuromoji/viterbi/ViterbiNode$Type;" static="true" transient="false" type="com.atilika.kuromoji.viterbi.ViterbiNode.Type" type-generic-aware="com.atilika.kuromoji.viterbi.ViterbiNode.Type" visibility="public" volatile="false" />
+    </class>
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="ViterbiSearcher" static="false" visibility="public" jni-signature="Lcom/atilika/kuromoji/viterbi/ViterbiSearcher;">
+      <constructor deprecated="not deprecated" final="false" name="ViterbiSearcher" jni-signature="(Lcom/atilika/kuromoji/TokenizerBase$Mode;Lcom/atilika/kuromoji/dict/ConnectionCosts;Lcom/atilika/kuromoji/dict/UnknownDictionary;Ljava/util/List;)V" bridge="false" static="false" type="com.atilika.kuromoji.viterbi.ViterbiSearcher" synthetic="false" visibility="public">
+        <parameter name="mode" type="com.atilika.kuromoji.TokenizerBase.Mode" jni-type="Lcom/atilika/kuromoji/TokenizerBase$Mode;" />
+        <parameter name="costs" type="com.atilika.kuromoji.dict.ConnectionCosts" jni-type="Lcom/atilika/kuromoji/dict/ConnectionCosts;" />
+        <parameter name="unknownDictionary" type="com.atilika.kuromoji.dict.UnknownDictionary" jni-type="Lcom/atilika/kuromoji/dict/UnknownDictionary;" />
+        <parameter name="penalties" type="java.util.List&lt;java.lang.Integer&gt;" jni-type="Ljava/util/List&lt;Ljava/lang/Integer;&gt;;" />
+      </constructor>
+      <method abstract="false" deprecated="not deprecated" final="false" name="search" jni-signature="(Lcom/atilika/kuromoji/viterbi/ViterbiLattice;)Ljava/util/List;" bridge="false" native="false" return="java.util.List&lt;com.atilika.kuromoji.viterbi.ViterbiNode&gt;" jni-return="Ljava/util/List&lt;Lcom/atilika/kuromoji/viterbi/ViterbiNode;&gt;;" static="false" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="lattice" type="com.atilika.kuromoji.viterbi.ViterbiLattice" jni-type="Lcom/atilika/kuromoji/viterbi/ViterbiLattice;" />
+      </method>
+    </class>
+  </package>
+  <package name="com.yourapp.kana" jni-name="com/yourapp/kana">
+    <class abstract="false" deprecated="not deprecated" extends="java.lang.Object" extends-generic-aware="java.lang.Object" jni-extends="Ljava/lang/Object;" final="false" name="KanaConverter" static="false" visibility="public" jni-signature="Lcom/yourapp/kana/KanaConverter;">
+      <constructor deprecated="not deprecated" final="false" name="KanaConverter" jni-signature="()V" bridge="false" static="false" type="com.yourapp.kana.KanaConverter" synthetic="false" visibility="public" />
+      <method abstract="false" deprecated="not deprecated" final="false" name="getReadingKatakana" jni-signature="(Ljava/lang/String;)Ljava/lang/String;" bridge="false" native="false" return="java.lang.String" jni-return="Ljava/lang/String;" static="true" synchronized="false" synthetic="false" visibility="public">
+        <parameter name="p0" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+      <method abstract="false" deprecated="not deprecated" final="false" name="setUserDictionary" jni-signature="(Ljava/lang/String;)V" bridge="false" native="false" return="void" jni-return="V" static="true" synchronized="true" synthetic="false" visibility="public">
+        <parameter name="p0" type="java.lang.String" jni-type="Ljava/lang/String;" />
+      </method>
+    </class>
+  </package>
+</api>

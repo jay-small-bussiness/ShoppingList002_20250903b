@@ -1,0 +1,1 @@
+platforms\android\kana\com\yourapp\kana\kanaconverter.java
